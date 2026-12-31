@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIKRA ACADEMY | Academic Tuition, Languages, Quran & Creative Skills</title>
+  <meta name="description" content="FIKRA ACADEMY offers personalized one-to-one tuition, batch classes, language foundations, Quran courses, and hands-on creative skill workshops." />
+
+  <!-- Google Fonts: Playfair Display for headings + Plus Jakarta Sans for clean body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emeraldBrand: {
+              DEFAULT: '#0f3d2e',
+              light: '#14533e',
+              dark: '#09261d',
+              soft: '#e8f1ed'
+            },
+            goldBrand: {
+              DEFAULT: '#d4a359',
+              light: '#e5be7e',
+              dark: '#b3833b',
+              soft: '#fbf5eb'
+            },
+            cream: '#faf9f6',
+            charcoal: '#1f2937'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle geometric pattern for hero & banner accents */
+    .pattern-bg {
+      background-image: radial-gradient(rgba(212, 163, 89, 0.16) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Smooth card hover lift */
+    .course-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Hide scrollbar cleanly on horizontal category tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-cream text-charcoal dark:bg-[#0d1411] dark:text-stone-100 font-sans antialiased transition-colors duration-300 overflow-x-hidden">
+
+  <!-- =========================================================
+       CONFIGURATION NOTE FOR ACADEMY OWNER:
+       To update the WhatsApp number, Phone, Email, or Address,
+       search for "ACADEMY_CONFIG" inside the <script> tag at the
+       bottom of this file and also update the footer placeholders.
+  ========================================================== -->
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-emeraldBrand-dark/95 backdrop-blur-md border-b border-goldBrand/30 shadow-md transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo / Wordmark -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Custom Logo Image (auto-populated from ACADEMY_CONFIG.logoUrl; falls back to icon badge) -->
+          <!-- Recommended logo size: Square transparent PNG, e.g., 200x200px or 512x512px -->
+          <div id="navLogoContainer" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#faf9f6] p-1 border border-goldBrand/70 text-emeraldBrand flex items-center justify-center shadow-sm group-hover:border-goldBrand transition-colors overflow-hidden shrink-0">
+            <i class="fa-solid fa-book-open-reader text-lg sm:text-xl"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-serif font-bold text-lg sm:text-xl tracking-wide text-stone-100">FIKRA ACADEMY</span>
+            <span class="block text-[10px] sm:text-xs font-medium tracking-widest uppercase text-goldBrand-light">Learn • Create • Excel</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-100">
+          <a href="#home" class="hover:text-goldBrand transition-colors">Home</a>
+          <a href="#courses" onclick="filterCourses('Academic Tuition')" class="hover:text-goldBrand transition-colors">Academics &amp; Tuition</a>
+          <a href="#courses" onclick="filterCourses('Languages & Quran')" class="hover:text-goldBrand transition-colors">Languages &amp; Quran</a>
+          <a href="#courses" onclick="filterCourses('Creative & Craft Skills')" class="hover:text-goldBrand transition-colors">Creative Skills</a>
+          <a href="#team" class="hover:text-goldBrand transition-colors">Team</a>
+          <a href="#enquire" class="hover:text-goldBrand transition-colors">Enroll / Contact</a>
+        </nav>
+
+        <!-- Right Controls: Dark Mode Toggle + CTA + Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Theme Toggle Button -->
+          <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+            class="w-10 h-10 rounded-xl border border-goldBrand/30 bg-white/10 text-goldBrand hover:bg-white/20 hover:border-goldBrand flex items-center justify-center transition-colors shadow-sm">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+
+          <!-- Enquire Now Button -->
+          <a href="#enquire"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-goldBrand hover:bg-goldBrand-light text-emeraldBrand-dark text-sm font-bold shadow-sm hover:shadow-md transition-all">
+            <span>Enquire Now</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+            class="lg:hidden w-10 h-10 rounded-xl border border-goldBrand/30 bg-white/10 text-stone-100 hover:bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-goldBrand/20 bg-emeraldBrand-dark text-stone-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Home</a>
+      <a href="#courses" onclick="filterCourses('Academic Tuition')" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Academics &amp; Tuition</a>
+      <a href="#courses" onclick="filterCourses('Foundation & Languages')" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Foundation &amp; Languages</a>
+      <a href="#courses" onclick="filterCourses('Quran Courses')" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Quran Courses</a>
+      <a href="#courses" onclick="filterCourses('Creative & Craft Skills')" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Creative Skills</a>
+      <a href="#team" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Team</a>
+      <a href="#enquire" class="mobile-nav-link block px-4 py-2.5 rounded-xl font-medium hover:bg-white/10 hover:text-goldBrand">Enroll / Contact</a>
+      <div class="pt-2">
+        <a href="#enquire" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-goldBrand text-emeraldBrand-dark font-bold shadow-sm">
+          <span>Enquire Now</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative overflow-hidden bg-emeraldBrand text-white">
+    <!-- Decorative subtle pattern & ambient glows -->
+    <div class="absolute inset-0 pattern-bg opacity-60 pointer-events-none"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-goldBrand/20 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-emeraldBrand-light/60 blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Text Column -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-goldBrand/40 text-goldBrand-light text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+            <i class="fa-solid fa-sparkles"></i>
+            <span>Admissions Open • One-to-One &amp; Batch Classes</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-[1.15] tracking-tight text-white">
+            Empowering Minds Through <span class="text-goldBrand italic">Academics</span> &amp; <span class="text-goldBrand italic">Creative Skills</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-stone-200/95 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            At Fikra Academy, every learner thrives with personalized one-to-one tuition, structured batch classes, strong language foundations, guided Quran learning, and hands-on creative skill workshops — all at affordable fees.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+            <a href="#courses"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-goldBrand hover:bg-goldBrand-light text-emeraldBrand-dark font-bold text-sm sm:text-base shadow-lg hover:shadow-xl transition-all">
+              <i class="fa-solid fa-compass"></i>
+              <span>Explore Courses</span>
+            </a>
+            <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm sm:text-base backdrop-blur-sm transition-all">
+              <i class="fa-brands fa-whatsapp text-emerald-300 text-lg"></i>
+              <span>Enquire on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="mt-10 pt-8 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+            <div class="flex items-center gap-3 justify-center lg:justify-start">
+              <div class="w-9 h-9 rounded-lg bg-goldBrand/20 text-goldBrand flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-user-group"></i>
+              </div>
+              <span class="text-sm font-medium text-stone-100">One-to-One &amp; Batch Options</span>
+            </div>
+            <div class="flex items-center gap-3 justify-center lg:justify-start">
+              <div class="w-9 h-9 rounded-lg bg-goldBrand/20 text-goldBrand flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+              </div>
+              <span class="text-sm font-medium text-stone-100">Affordable Fees</span>
+            </div>
+            <div class="flex items-center gap-3 justify-center lg:justify-start">
+              <div class="w-9 h-9 rounded-lg bg-goldBrand/20 text-goldBrand flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <span class="text-sm font-medium text-stone-100">Certificate Courses</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Summary Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-goldBrand-light mb-5 flex items-center gap-2.5">
+              <i class="fa-solid fa-layer-group text-base"></i>
+              <span>Programs at a Glance</span>
+            </h2>
+            <div class="space-y-3.5">
+              <button type="button" onclick="jumpToCategory('Academic Tuition')"
+                class="w-full text-left flex items-center justify-between p-4 rounded-2xl bg-emeraldBrand-dark/50 hover:bg-emeraldBrand-dark/80 border border-white/10 transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-white text-sm sm:text-base">Academic Tuition</p>
+                    <p class="text-xs text-stone-300">CBSE, State, Plus 1–2, Madrasa</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-goldBrand group-hover:translate-x-1 transition-transform">6 Courses <i class="fa-solid fa-chevron-right ml-1"></i></span>
+              </button>
+
+              <button type="button" onclick="jumpToCategory('Foundation & Languages')"
+                class="w-full text-left flex items-center justify-between p-4 rounded-2xl bg-emeraldBrand-dark/50 hover:bg-emeraldBrand-dark/80 border border-white/10 transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-goldBrand flex items-center justify-center">
+                    <i class="fa-solid fa-language"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-white text-sm sm:text-base">Foundation &amp; Languages</p>
+                    <p class="text-xs text-stone-300">Abacus, Grammar, 8 Languages</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-goldBrand group-hover:translate-x-1 transition-transform">4 Courses <i class="fa-solid fa-chevron-right ml-1"></i></span>
+              </button>
+
+              <button type="button" onclick="jumpToCategory('Quran Courses')"
+                class="w-full text-left flex items-center justify-between p-4 rounded-2xl bg-emeraldBrand-dark/50 hover:bg-emeraldBrand-dark/80 border border-white/10 transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center">
+                    <i class="fa-solid fa-book-quran"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-white text-sm sm:text-base">Quran Courses</p>
+                    <p class="text-xs text-stone-300">Halaavathul &amp; Thartheelul Quran</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-goldBrand group-hover:translate-x-1 transition-transform">2 Courses <i class="fa-solid fa-chevron-right ml-1"></i></span>
+              </button>
+
+              <button type="button" onclick="jumpToCategory('Creative & Craft Skills')"
+                class="w-full text-left flex items-center justify-between p-4 rounded-2xl bg-emeraldBrand-dark/50 hover:bg-emeraldBrand-dark/80 border border-white/10 transition-colors group">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center">
+                    <i class="fa-solid fa-palette"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-white text-sm sm:text-base">Creative &amp; Craft Skills</p>
+                    <p class="text-xs text-stone-300">Mehandi, Resin, Tailoring, Aari &amp; More</p>
+                  </div>
+                </div>
+                <span class="text-xs font-semibold text-goldBrand group-hover:translate-x-1 transition-transform">11 Courses <i class="fa-solid fa-chevron-right ml-1"></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE COURSE CATALOG ==================== -->
+  <section id="courses" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase text-goldBrand-dark dark:text-goldBrand mb-2">Our Course Catalog</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldBrand dark:text-white">
+        Find the Right Course for You
+      </h2>
+      <p class="mt-3 text-stone-600 dark:text-stone-300 text-sm sm:text-base">
+        Browse across 23 structured programs designed for school students, language learners, and aspiring creators.
+      </p>
+    </div>
+
+    <!-- Filter Controls: Search Bar + Category Tabs -->
+    <div class="bg-white dark:bg-[#13201b] rounded-3xl p-4 sm:p-5 border border-stone-200/80 dark:border-emerald-950 shadow-sm mb-8 space-y-4">
+      <!-- Search Bar -->
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-stone-400"></i>
+        <input id="courseSearch" type="text" placeholder="Search courses, subjects, or skills (e.g., Abacus, CBSE, Mehandi, Quran, Hindi)..."
+          class="w-full pl-11 pr-10 py-3 rounded-2xl bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-sm sm:text-base text-charcoal dark:text-stone-100 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-goldBrand focus:border-transparent transition-all" />
+        <button id="clearSearchBtn" type="button" aria-label="Clear search"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full text-stone-400 hover:text-charcoal dark:hover:text-white hover:bg-stone-200/70 dark:hover:bg-emerald-900 flex items-center justify-center">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs" role="tablist">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Results Count -->
+    <div class="flex items-center justify-between mb-6 text-sm text-stone-600 dark:text-stone-400 px-1">
+      <p id="resultsCount">Showing 23 courses</p>
+      <p class="hidden sm:block text-xs">Click <strong>Enquire</strong> on any course to pre-fill the registration form.</p>
+    </div>
+
+    <!-- Courses Grid -->
+    <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16 px-6 bg-white dark:bg-[#13201b] rounded-3xl border border-dashed border-stone-300 dark:border-emerald-900">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-emeraldBrand-soft dark:bg-emerald-950 text-emeraldBrand dark:text-goldBrand flex items-center justify-center text-2xl mb-4">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-emeraldBrand dark:text-white">No courses found</h3>
+      <p class="mt-2 text-stone-500 dark:text-stone-400 text-sm">Try clearing your search or switching to "All Courses".</p>
+      <button type="button" onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-emeraldBrand text-white text-sm font-semibold hover:bg-emeraldBrand-light transition-colors">
+        Show All Courses
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== WHY CHOOSE FIKRA ACADEMY ==================== -->
+  <section class="py-16 sm:py-20 bg-emeraldBrand-soft/60 dark:bg-[#111c17] border-y border-stone-200/70 dark:border-emerald-950/80 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block text-xs font-bold tracking-widest uppercase text-goldBrand-dark dark:text-goldBrand mb-2">Why Parents &amp; Students Trust Us</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldBrand dark:text-white">Why Choose Fikra Academy</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white dark:bg-[#162620] p-6 rounded-3xl border border-stone-200/70 dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldBrand text-goldBrand flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-emeraldBrand dark:text-white mb-2">Personalized Attention</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            Choose flexible one-to-one tuition or focused batch classes tailored to each student's learning pace and goals.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white dark:bg-[#162620] p-6 rounded-3xl border border-stone-200/70 dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldBrand text-goldBrand flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-emeraldBrand dark:text-white mb-2">English &amp; Malayalam Medium</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            Comfortable bilingual support across school tuition, foundation languages, and exam preparation for Classes 1–12.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white dark:bg-[#162620] p-6 rounded-3xl border border-stone-200/70 dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldBrand text-goldBrand flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-emeraldBrand dark:text-white mb-2">Affordable Monthly Fees</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            Quality education and skill training kept accessible for every family, with transparent fees starting at just ₹400.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white dark:bg-[#162620] p-6 rounded-3xl border border-stone-200/70 dark:border-emerald-900 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldBrand text-goldBrand flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-emeraldBrand dark:text-white mb-2">Practical Hands-on Skills</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            Real-world creative courses from tailoring and Aari work to resin art, baking, and mehandi to spark confidence and creativity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== OUR LEADERSHIP TEAM ==================== -->
+  <section id="team" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block text-xs font-bold tracking-widest uppercase text-goldBrand-dark dark:text-goldBrand mb-2">Meet The People Behind Fikra</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldBrand dark:text-white">Our Leadership Team</h2>
+      <p class="mt-3 text-stone-600 dark:text-stone-300 text-sm sm:text-base">
+        Dedicated leaders guiding Fikra Academy’s academic vision, smooth operations, and creative direction.
+      </p>
+    </div>
+
+    <!-- 3-Column Leadership Grid (populated dynamically from TEAM_MEMBERS array in script) -->
+    <div id="teamGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Populated by JavaScript -->
+    </div>
+  </section>
+
+  <!-- ==================== ENQUIRY & REGISTRATION FORM ==================== -->
+  <section id="enquire" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left Info Panel -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-widest uppercase text-goldBrand-dark dark:text-goldBrand mb-2">Admissions &amp; Enquiries</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldBrand dark:text-white">
+            Start Your Learning Journey Today
+          </h2>
+          <p class="mt-3 text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
+            Fill out the quick form to reserve a seat or ask about batch timings. You can also send your enquiry directly to us on WhatsApp in one tap.
+          </p>
+        </div>
+
+        <div class="bg-emeraldBrand text-white rounded-3xl p-6 sm:p-7 space-y-5 shadow-lg relative overflow-hidden">
+          <div class="absolute -right-10 -bottom-10 w-36 h-36 rounded-full bg-goldBrand/20 blur-2xl pointer-events-none"></div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 text-goldBrand flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white">Flexible Class Timings</h4>
+              <p class="text-sm text-stone-200/90 mt-0.5">Morning, After-School &amp; Weekend Batches available for tuition and craft workshops.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 text-goldBrand flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white">Books, Kits &amp; Certificates</h4>
+              <p class="text-sm text-stone-200/90 mt-0.5">Abacus includes books, kit, and completion certificate. Ask about materials for creative workshops.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-white/10 text-goldBrand flex items-center justify-center shrink-0 mt-0.5">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white">Visit or Call Us</h4>
+              <p id="sideAddress" class="text-sm text-stone-200/90 mt-0.5">Karathur, Tirur, Malappuram District, Kerala – 676108</p>
+              <a id="sidePhoneLink" href="tel:+919778130575" class="inline-block text-sm font-semibold text-goldBrand-light hover:text-goldBrand mt-1 transition-colors">+91 97781 30575</a>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/15">
+            <a id="sideWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-goldBrand hover:bg-goldBrand-light text-emeraldBrand-dark font-bold text-sm transition-colors">
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Chat With Us on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Card -->
+      <div class="lg:col-span-7">
+        <div class="bg-white dark:bg-[#13201b] rounded-3xl p-6 sm:p-8 border border-stone-200/80 dark:border-emerald-950 shadow-lg">
+          <h3 class="font-serif text-2xl font-bold text-emeraldBrand dark:text-white mb-1">Enquiry &amp; Registration Form</h3>
+          <p class="text-sm text-stone-500 dark:text-stone-400 mb-6">We typically respond within a few hours.</p>
+
+          <form id="enquiryForm" class="space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Student Name -->
+              <div>
+                <label for="studentName" class="block text-sm font-semibold text-charcoal dark:text-stone-200 mb-1.5">Student Name <span class="text-rose-500">*</span></label>
+                <input id="studentName" name="studentName" type="text" required placeholder="Enter student's full name"
+                  class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-sm focus:outline-none focus:ring-2 focus:ring-goldBrand focus:border-transparent" />
+              </div>
+
+              <!-- Phone / WhatsApp -->
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-charcoal dark:text-stone-200 mb-1.5">Phone / WhatsApp Number <span class="text-rose-500">*</span></label>
+                <input id="phone" name="phone" type="tel" required placeholder="+91 98765 43210"
+                  class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-sm focus:outline-none focus:ring-2 focus:ring-goldBrand focus:border-transparent" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Course Selection -->
+              <div>
+                <label for="courseSelect" class="block text-sm font-semibold text-charcoal dark:text-stone-200 mb-1.5">Select Course <span class="text-rose-500">*</span></label>
+                <select id="courseSelect" name="courseSelect" required
+                  class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-sm focus:outline-none focus:ring-2 focus:ring-goldBrand focus:border-transparent">
+                  <option value="" disabled selected>-- Choose a course --</option>
+                  <!-- Populated by JavaScript grouped by category -->
+                </select>
+              </div>
+
+              <!-- Class / Mode Preference -->
+              <div>
+                <label for="classMode" class="block text-sm font-semibold text-charcoal dark:text-stone-200 mb-1.5">Class / Mode Preference</label>
+                <select id="classMode" name="classMode"
+                  class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-sm focus:outline-none focus:ring-2 focus:ring-goldBrand focus:border-transparent">
+                  <option value="Batch Class">Batch Class</option>
+                  <option value="One-to-One">One-to-One</option>
+                  <option value="Online">Online</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="message" class="block text-sm font-semibold text-charcoal dark:text-stone-200 mb-1.5">Message / Preferred Timing (Optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Mention student's current class/standard, medium, or any questions..."
+                class="w-full px-4 py-3 rounded-xl bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-sm focus:outline-none focus:ring-2 focus:ring-goldBrand focus:border-transparent resize-none"></textarea>
+            </div>
+
+            <!-- Form Error Message Box (never uses alert) -->
+            <div id="formError" class="hidden px-4 py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-sm font-medium">
+              Please fill in Student Name, Phone/WhatsApp Number, and select a Course.
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+              class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-light text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all">
+              <i class="fa-solid fa-paper-plane text-goldBrand"></i>
+              <span>Submit Enquiry</span>
+            </button>
+          </form>
+
+          <!-- Confirmation Card (shown after submit) -->
+          <div id="formSuccess" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-emeraldBrand-soft dark:bg-emerald-950/60 border border-emeraldBrand/20 dark:border-emerald-800 text-center space-y-4">
+            <div class="w-12 h-12 mx-auto rounded-full bg-emeraldBrand text-goldBrand flex items-center justify-center text-xl">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+              <h4 class="font-serif text-xl font-bold text-emeraldBrand dark:text-white">Enquiry Ready!</h4>
+              <p id="successSummary" class="text-sm text-stone-600 dark:text-stone-300 mt-1"></p>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+              <a id="confirmWhatsappLink" href="#" target="_blank" rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-sm shadow-sm transition-colors">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Send Details on WhatsApp</span>
+              </a>
+              <button type="button" onclick="resetEnquiryForm()"
+                class="w-full sm:w-auto px-5 py-3 rounded-xl border border-stone-300 dark:border-emerald-800 text-stone-700 dark:text-stone-200 hover:bg-white dark:hover:bg-emerald-900/50 text-sm font-semibold transition-colors">
+                Send Another
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT & FOOTER ==================== -->
+  <footer class="bg-emeraldBrand-dark text-stone-200 pt-14 pb-8 border-t border-emeraldBrand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <!-- Custom Logo Image (auto-populated from ACADEMY_CONFIG.logoUrl; falls back to icon badge) -->
+            <div id="footerLogoContainer" class="w-10 h-10 rounded-xl bg-[#faf9f6] p-1 border border-goldBrand/70 text-emeraldBrand flex items-center justify-center shadow-sm overflow-hidden shrink-0">
+              <i class="fa-solid fa-book-open-reader text-lg"></i>
+            </div>
+            <div>
+              <span class="block font-serif font-bold text-lg text-white">FIKRA ACADEMY</span>
+              <span class="block text-[10px] tracking-widest uppercase text-goldBrand">Learn • Create • Excel</span>
+            </div>
+          </div>
+          <p class="text-sm text-stone-300 leading-relaxed">
+            A welcoming tuition center and creative skill-development academy dedicated to building strong academic foundations and practical lifelong skills.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-goldBrand-light mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-goldBrand transition-colors">Home</a></li>
+            <li><a href="#courses" onclick="filterCourses('Academic Tuition')" class="hover:text-goldBrand transition-colors">Academic Tuition</a></li>
+            <li><a href="#courses" onclick="filterCourses('Foundation & Languages')" class="hover:text-goldBrand transition-colors">Foundation &amp; Languages</a></li>
+            <li><a href="#courses" onclick="filterCourses('Quran Courses')" class="hover:text-goldBrand transition-colors">Quran Courses</a></li>
+            <li><a href="#courses" onclick="filterCourses('Creative & Craft Skills')" class="hover:text-goldBrand transition-colors">Creative &amp; Craft Skills</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details (OWNER: Replace placeholders below with actual details) -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-goldBrand-light mb-4">Contact Us</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-goldBrand mt-1 w-4 text-center"></i>
+              <span id="footerAddress">Karathur, Tirur, Malappuram District, Kerala – 676108</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-goldBrand w-4 text-center"></i>
+              <a id="footerPhoneLink" href="tel:+919778130575" class="hover:text-goldBrand transition-colors">+91 97781 30575</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-brands fa-whatsapp text-goldBrand w-4 text-center"></i>
+              <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:text-goldBrand transition-colors">Chat on WhatsApp</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-goldBrand w-4 text-center"></i>
+              <a id="footerEmailLink" href="mailto:fikraacademy@example.com" class="hover:text-goldBrand transition-colors">fikraacademy@example.com</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Class Timings -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-goldBrand-light mb-4">Class Timings</h4>
+          <!-- OWNER: Replace Timings below -->
+          <ul class="space-y-2.5 text-sm text-stone-300">
+            <li class="flex justify-between gap-2">
+              <span>Mon – Sat:</span>
+              <span class="text-white font-medium">9:00 AM – 8:00 PM</span>
+            </li>
+            <li class="flex justify-between gap-2">
+              <span>Sunday:</span>
+              <span class="text-white font-medium">Special Batches Only</span>
+            </li>
+          </ul>
+          <a href="#enquire" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-goldBrand hover:text-goldBrand-light transition-colors">
+            <span>Book a Seat</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-400">
+        <p>&copy; <span id="currentYear">2026</span> FIKRA ACADEMY. All rights reserved.</p>
+        <p>Empowering minds through education &amp; creative skills.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-emeraldBrand text-white border border-goldBrand/40 shadow-2xl text-sm font-medium transition-all">
+    <i class="fa-solid fa-circle-check text-goldBrand"></i>
+    <span id="toastMessage">Course selected!</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * ACADEMY_CONFIG
+     * Owner can easily update logo, WhatsApp number (include country code, digits only, no '+'),
+     * display phone, email, and address here.
+     */
+    const ACADEMY_CONFIG = {
+      // Custom Logo: Place logo.png in the same folder as index.html.
+      // Leave empty ('') to show the default Fikra Academy icon badge.
+      logoUrl: 'logo.png',
+      whatsappNumber: '919778130575',
+      displayPhone: '+91 97781 30575',
+      address: 'Karathur, Tirur, Malappuram District, Kerala – 676108',
+      email: 'fikraacademy@example.com',
+      academyName: 'FIKRA ACADEMY'
+    };
+
+    /**
+     * TEAM_MEMBERS
+     * Leadership team with tailored portrait framing and initials fallback.
+     */
+    const TEAM_MEMBERS = [
+      {
+        name: 'Safiya',
+        initials: 'SA',
+        role: 'Chief Executive Officer (CEO)',
+        photoUrl: 'ceo.jpeg',
+        imageClass: 'object-cover object-top',
+        bio: 'Leading Fikra Academy’s vision for accessible, quality academics and practical skill development for every learner.'
+      },
+      {
+        name: 'Sufaira Jafar',
+        initials: 'SJ',
+        role: 'General Manager',
+        photoUrl: 'gm.jpeg',
+        imageClass: 'object-cover object-top',
+        bio: 'Overseeing daily academic operations, student support, and batch coordination across all programs.'
+      },
+      {
+        name: 'Farseena Ambalavan',
+        initials: 'FA',
+        role: 'Editor',
+        photoUrl: 'editor.jpeg',
+        imageClass: 'object-cover object-[50%_38%] scale-125',
+        bio: 'Managing course materials, academic content, and academy communications.'
+      }
+    ];
+
+    /**
+     * Complete Course Catalog (All 23 Courses with exact details & ₹ INR fees)
+     */
+    const COURSES = [
+      // CATEGORY: Academic Tuition (6)
+      {
+        id: 'individual-tuition',
+        name: 'Individual Tuition',
+        category: 'Academic Tuition',
+        mode: 'One-to-One',
+        duration: '26 Hours',
+        fee: '₹2,500',
+        icon: 'fa-user-graduate',
+        description: 'Dedicated one-to-one coaching tailored to the student’s syllabus, pace, and academic goals.'
+      },
+      {
+        id: 'base-tuition-oto',
+        name: 'Base Tuition (One-to-One)',
+        category: 'Academic Tuition',
+        mode: 'One-to-One',
+        duration: '26 Hours',
+        fee: '₹1,000',
+        icon: 'fa-chalkboard-user',
+        description: 'Individual foundational support to strengthen core reading, writing, and math basics.'
+      },
+      {
+        id: 'plus-one-two',
+        name: 'Plus One – Plus Two (Science, Commerce, Humanities)',
+        category: 'Academic Tuition',
+        mode: 'Batch Class',
+        duration: '26 Days',
+        fee: '₹750',
+        icon: 'fa-graduation-cap',
+        description: 'Comprehensive higher secondary coaching across Science, Commerce, and Humanities streams.'
+      },
+      {
+        id: 'cbse-1-10',
+        name: 'CBSE (1–10 Standard)',
+        category: 'Academic Tuition',
+        mode: 'Batch Class',
+        duration: '26 Days',
+        fee: '₹500',
+        icon: 'fa-book-open',
+        description: 'Structured batch tuition covering CBSE curriculum concepts, homework help, and exam readiness.'
+      },
+      {
+        id: 'school-tuition',
+        name: 'School Tuition (1–10 Standard, English & Malayalam Medium)',
+        category: 'Academic Tuition',
+        mode: 'Batch Class',
+        duration: '26 Days',
+        fee: '₹400',
+        icon: 'fa-school',
+        description: 'Supportive daily batch tuition for Classes 1–10 in both English and Malayalam mediums.'
+      },
+      {
+        id: 'madrasa-tuition',
+        name: 'Madrasa Tuition (AP & EK, 1–10 Class)',
+        category: 'Academic Tuition',
+        mode: 'Batch Class',
+        duration: '26 Days',
+        fee: '₹400',
+        icon: 'fa-mosque',
+        description: 'Dedicated Madrasa tuition for both AP and EK syllabi covering Classes 1 to 10.'
+      },
+
+      // CATEGORY: Foundation & Languages (4)
+      {
+        id: 'base-foundation',
+        name: 'Base Foundation Courses',
+        category: 'Foundation & Languages',
+        mode: 'Foundation Program',
+        duration: '2 Months',
+        fee: '₹400 / month',
+        icon: 'fa-language',
+        subjects: ['English', 'Hindi', 'Arabic (Arabi)', 'Arabi Malayalam', 'Maths', 'Malayalam', 'Tamil', 'Kannada'],
+        description: 'Strong beginner foundations across languages and core mathematics.'
+      },
+      {
+        id: 'advance-courses',
+        name: 'Advance Courses',
+        category: 'Foundation & Languages',
+        mode: 'Skill Upgrade',
+        duration: '2 Months',
+        fee: '₹400 / month',
+        icon: 'fa-arrow-trend-up',
+        subjects: ['English', 'Malayalam', 'Arabic', 'Hindi', 'Maths'],
+        description: 'Next-level fluency, comprehension, and problem-solving in key subjects.'
+      },
+      {
+        id: 'abacus',
+        name: 'Abacus',
+        category: 'Foundation & Languages',
+        mode: 'Certificate Course',
+        duration: '2 Months',
+        fee: '₹1,000 / month',
+        badge: 'Books & Kit Included • Certificate Provided',
+        icon: 'fa-calculator',
+        description: 'Boost mental math speed, concentration, and memory with guided Abacus training.'
+      },
+      {
+        id: 'english-grammar',
+        name: 'English Grammar',
+        category: 'Foundation & Languages',
+        mode: 'Focused Batch',
+        duration: '2 Months',
+        fee: '₹400 / month',
+        icon: 'fa-spell-check',
+        description: 'Clear, practical grammar lessons to improve writing accuracy and spoken confidence.'
+      },
+
+      // CATEGORY: Quran Courses (2)
+      {
+        id: 'halaavathul-quran',
+        name: 'Halaavathul Quran',
+        category: 'Quran Courses',
+        mode: 'Guided Learning',
+        duration: '3 Months',
+        fee: '₹400 / month',
+        icon: 'fa-book-quran',
+        description: 'Focused 3-month Quran program nurturing fluent and confident recitation.'
+      },
+      {
+        id: 'thartheelul-quran',
+        name: 'Thartheelul Quran',
+        category: 'Quran Courses',
+        mode: 'Guided Learning',
+        duration: '2 Months',
+        fee: '₹400 / month',
+        icon: 'fa-moon',
+        description: '2-month structured course emphasizing slow, measured, and accurate Quran recitation.'
+      },
+
+      // CATEGORY: Creative & Craft Skills (11)
+      {
+        id: 'chocolate-pudding',
+        name: 'Chocolate & Pudding Making',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-cake-candles',
+        description: 'Learn delicious homemade chocolates and pudding recipes step by step.'
+      },
+      {
+        id: 'mehandi',
+        name: 'Mehandi',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '2 Months',
+        fee: '₹400',
+        icon: 'fa-hand-sparkles',
+        description: 'Master traditional and modern henna patterns from basic strokes to bridal designs.'
+      },
+      {
+        id: 'tailoring',
+        name: 'Tailoring',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '3 Months',
+        fee: '₹400',
+        icon: 'fa-scissors',
+        description: 'Practical stitching, cutting, and garment-making techniques for everyday fashion.'
+      },
+      {
+        id: 'resin-art',
+        name: 'Resin Art',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-gem',
+        description: 'Create glossy resin keychains, coasters, keepsakes, and personalized gift pieces.'
+      },
+      {
+        id: 'aari-work',
+        name: 'Aari Work (Aryawork)',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '2 Months',
+        fee: '₹400 / month',
+        icon: 'fa-star',
+        description: 'Intricate hand embroidery using beads, zari, and threads for blouses and ethnic wear.'
+      },
+      {
+        id: 'papercraft',
+        name: 'Papercraft',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-paper-plane',
+        description: 'Creative cards, decorative blooms, and DIY paper art projects for all ages.'
+      },
+      {
+        id: 'hair-accessories',
+        name: 'Hair Accessories & Jasmine Flower Making',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-spa',
+        description: 'Craft stylish hair clips, bands, and traditional jasmine flower garlands.'
+      },
+      {
+        id: 'ornaments-making',
+        name: 'Ornaments Making',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-ring',
+        description: 'Design handmade jewelry, earrings, bracelets, and festive accessories.'
+      },
+      {
+        id: 'drawing',
+        name: 'Drawing',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-pencil',
+        description: 'Build sketching, shading, and creative illustration fundamentals.'
+      },
+      {
+        id: 'pipe-cleaner-flower',
+        name: 'Pipe Cleaner Flower Making',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-seedling',
+        description: 'Create adorable, lasting bouquets and floral decor using colorful pipe cleaners.'
+      },
+      {
+        id: 'pearl-bags-making',
+        name: 'Pearl Bags Making',
+        category: 'Creative & Craft Skills',
+        mode: 'Hands-on Workshop',
+        duration: '1 Month',
+        fee: '₹500',
+        icon: 'fa-bag-shopping',
+        description: 'Weave trendy, elegant beaded pearl handbags and party clutches.'
+      }
+    ];
+
+    const CATEGORY_TABS = [
+      'All Courses',
+      'Academic Tuition',
+      'Foundation & Languages',
+      'Quran Courses',
+      'Creative & Craft Skills'
+    ];
+
+    // State
+    let activeCategory = 'All Courses';
+    let searchQuery = '';
+
+    // DOM Elements
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const coursesGridEl = document.getElementById('coursesGrid');
+    const resultsCountEl = document.getElementById('resultsCount');
+    const emptyStateEl = document.getElementById('emptyState');
+    const courseSearchEl = document.getElementById('courseSearch');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const courseSelectEl = document.getElementById('courseSelect');
+    const toastEl = document.getElementById('toast');
+    const toastMessageEl = document.getElementById('toastMessage');
+
+    // Helper: Build WhatsApp URL
+    function buildWhatsAppUrl(text) {
+      return `https://wa.me/${ACADEMY_CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    // Initialize Custom Logo (if ACADEMY_CONFIG.logoUrl is provided, else keep default icon badge)
+    function initLogo() {
+      if (!ACADEMY_CONFIG.logoUrl || !ACADEMY_CONFIG.logoUrl.trim()) return;
+      const logoSrc = ACADEMY_CONFIG.logoUrl.trim();
+      const applyLogo = (containerId) => {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        const img = document.createElement('img');
+        img.src = logoSrc;
+        img.alt = `${ACADEMY_CONFIG.academyName} Logo`;
+        img.className = 'w-full h-full object-contain';
+        img.onerror = () => {
+          // Cleanly fall back to default icon if the image fails to load
+          container.innerHTML = '<i class="fa-solid fa-book-open-reader text-lg sm:text-xl"></i>';
+        };
+        container.innerHTML = '';
+        container.appendChild(img);
+      };
+      applyLogo('navLogoContainer');
+      applyLogo('footerLogoContainer');
+    }
+
+    // Render Leadership Team Cards
+    function renderTeam() {
+      const teamGridEl = document.getElementById('teamGrid');
+      if (!teamGridEl) return;
+      teamGridEl.innerHTML = TEAM_MEMBERS.map(member => `
+        <article class="course-card bg-white dark:bg-[#13201b] rounded-3xl p-7 border border-stone-200/80 dark:border-emerald-950 shadow-sm hover:shadow-xl hover:border-goldBrand/60 text-center flex flex-col items-center">
+          <!-- Circular Portrait Frame with Gold Ring & Overflow-Hidden for Balanced Framing -->
+          <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 ring-2 ring-goldBrand/60 bg-emeraldBrand shadow-lg mb-5 overflow-hidden">
+            <div class="w-full h-full rounded-full overflow-hidden bg-emeraldBrand">
+              <img
+                src="${member.photoUrl}"
+                alt="${member.name} - ${member.role}"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x400/0f3d2e/d4a359?text=${encodeURIComponent(member.initials)}';"
+                class="w-full h-full ${member.imageClass} transition-transform duration-300"
+              />
+            </div>
+          </div>
+
+          <!-- Role Badge -->
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide uppercase bg-goldBrand-soft dark:bg-amber-950/60 border border-goldBrand/40 text-goldBrand-dark dark:text-goldBrand-light mb-3">
+            ${member.role}
+          </span>
+
+          <!-- Member Name -->
+          <h3 class="font-serif text-xl font-bold text-emeraldBrand dark:text-white">
+            ${member.name}
+          </h3>
+
+          <!-- Short Bio -->
+          <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-300 leading-relaxed max-w-xs">
+            ${member.bio}
+          </p>
+        </article>
+      `).join('');
+    }
+
+    // Initialize Contact Links
+    function initContactLinks() {
+      const defaultMsg = `Hello ${ACADEMY_CONFIG.academyName}, I would like to know more about your courses and admissions.`;
+      const waUrl = buildWhatsAppUrl(defaultMsg);
+      const telHref = `tel:${ACADEMY_CONFIG.displayPhone.replace(/\s+/g, '')}`;
+      document.getElementById('heroWhatsappBtn').href = waUrl;
+      document.getElementById('sideWhatsappBtn').href = waUrl;
+      document.getElementById('footerWhatsappLink').href = waUrl;
+      document.getElementById('footerPhoneLink').href = telHref;
+      document.getElementById('footerPhoneLink').textContent = ACADEMY_CONFIG.displayPhone;
+      document.getElementById('footerAddress').textContent = ACADEMY_CONFIG.address;
+      const sidePhoneLink = document.getElementById('sidePhoneLink');
+      if (sidePhoneLink) {
+        sidePhoneLink.href = telHref;
+        sidePhoneLink.textContent = ACADEMY_CONFIG.displayPhone;
+      }
+      const sideAddress = document.getElementById('sideAddress');
+      if (sideAddress) {
+        sideAddress.textContent = ACADEMY_CONFIG.address;
+      }
+      document.getElementById('footerEmailLink').href = `mailto:${ACADEMY_CONFIG.email}`;
+      document.getElementById('footerEmailLink').textContent = ACADEMY_CONFIG.email;
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    }
+
+    // Show Toast Notification
+    let toastTimeout;
+    function showToast(msg) {
+      toastMessageEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('hidden');
+        toastEl.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Render Category Tabs
+    function renderCategoryTabs() {
+      categoryTabsEl.innerHTML = CATEGORY_TABS.map(tab => {
+        const isActive = tab === activeCategory;
+        const activeClasses = 'bg-emeraldBrand text-white shadow-sm border-emeraldBrand';
+        const inactiveClasses = 'bg-cream dark:bg-[#0d1411] text-stone-700 dark:text-stone-300 border-stone-200 dark:border-emerald-900 hover:border-goldBrand hover:text-emeraldBrand dark:hover:text-goldBrand';
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="filterCourses('${tab}')"
+            class="shrink-0 px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${isActive ? activeClasses : inactiveClasses}"
+          >
+            ${tab}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Category Badge Color Helper
+    function getCategoryPillClass(category) {
+      switch (category) {
+        case 'Academic Tuition':
+          return 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800';
+        case 'Foundation & Languages':
+          return 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800';
+        case 'Quran Courses':
+          return 'bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/70 dark:text-teal-300 dark:border-teal-800';
+        default:
+          return 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800';
+      }
+    }
+
+    // Render Courses Grid
+    function renderCourses() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = COURSES.filter(course => {
+        // Handle virtual nav filter "Languages & Quran"
+        let matchesCategory = true;
+        if (activeCategory === 'Languages & Quran') {
+          matchesCategory = course.category === 'Foundation & Languages' || course.category === 'Quran Courses';
+        } else if (activeCategory !== 'All Courses') {
+          matchesCategory = course.category === activeCategory;
+        }
+
+        const haystack = [
+          course.name,
+          course.category,
+          course.mode,
+          course.duration,
+          course.fee,
+          course.description,
+          course.badge || '',
+          ...(course.subjects || [])
+        ].join(' ').toLowerCase();
+
+        return matchesCategory && (!q || haystack.includes(q));
+      });
+
+      resultsCountEl.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'course' : 'courses'}${activeCategory !== 'All Courses' ? ` in ${activeCategory}` : ''}`;
+
+      if (filtered.length === 0) {
+        coursesGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      coursesGridEl.innerHTML = filtered.map(course => `
+        <article class="course-card flex flex-col justify-between bg-white dark:bg-[#13201b] rounded-3xl p-6 border border-stone-200/80 dark:border-emerald-950 shadow-sm hover:shadow-xl hover:border-goldBrand/60">
+          <div>
+            <!-- Top Row: Icon + Category Badge -->
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-emeraldBrand-soft dark:bg-emerald-950 text-emeraldBrand dark:text-goldBrand flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid ${course.icon}"></i>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold border ${getCategoryPillClass(course.category)}">
+                ${course.category}
+              </span>
+            </div>
+
+            <!-- Course Title -->
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-emeraldBrand dark:text-white leading-snug">
+              ${course.name}
+            </h3>
+
+            <!-- Highlight Badge (e.g., Abacus) -->
+            ${course.badge ? `
+              <div class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-goldBrand-soft dark:bg-amber-950/60 border border-goldBrand/40 text-goldBrand-dark dark:text-goldBrand-light text-xs font-bold">
+                <i class="fa-solid fa-award"></i>
+                <span>${course.badge}</span>
+              </div>
+            ` : ''}
+
+            <!-- Description -->
+            <p class="mt-2.5 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+              ${course.description}
+            </p>
+
+            <!-- Subjects Chips (for Base / Advance Foundation Courses) -->
+            ${course.subjects ? `
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                ${course.subjects.map(sub => `
+                  <span class="px-2 py-0.5 rounded-md bg-cream dark:bg-[#0d1411] border border-stone-200 dark:border-emerald-900 text-[11px] font-medium text-stone-700 dark:text-stone-300">${sub}</span>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Footer: Meta Details + Fee + Enquire Button -->
+          <div class="mt-6 pt-4 border-t border-stone-100 dark:border-emerald-900/80 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600 dark:text-stone-300">
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <i class="fa-regular fa-clock text-goldBrand-dark dark:text-goldBrand"></i>
+                ${course.duration}
+              </span>
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <i class="fa-solid fa-chalkboard text-goldBrand-dark dark:text-goldBrand"></i>
+                ${course.mode}
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[10px] uppercase tracking-wider text-stone-400 font-semibold">Course Fee</span>
+                <span class="text-lg sm:text-xl font-bold text-emeraldBrand dark:text-goldBrand-light">${course.fee}</span>
+              </div>
+              <button
+                type="button"
+                onclick="selectCourseAndScroll('${course.name.replace(/'/g, "\\'")}')"
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldBrand hover:bg-emeraldBrand-light text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all"
+              >
+                <span>Enquire</span>
+                <i class="fa-solid fa-arrow-right text-[10px] text-goldBrand"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Filter Courses by Category
+    function filterCourses(category) {
+      activeCategory = category === 'Languages & Quran' ? 'Foundation & Languages' : category;
+      renderCategoryTabs();
+      renderCourses();
+    }
+
+    // Jump from Hero Program Cards to Catalog
+    function jumpToCategory(category) {
+      filterCourses(category);
+      document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Reset Filters
+    function resetFilters() {
+      activeCategory = 'All Courses';
+      searchQuery = '';
+      courseSearchEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryTabs();
+      renderCourses();
+    }
+
+    // Populate Enquiry Form Course Dropdown
+    function populateCourseDropdown() {
+      const groups = {};
+      COURSES.forEach(course => {
+        if (!groups[course.category]) groups[course.category] = [];
+        groups[course.category].push(course);
+      });
+
+      Object.keys(groups).forEach(cat => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = cat;
+        groups[cat].forEach(course => {
+          const opt = document.createElement('option');
+          opt.value = course.name;
+          opt.textContent = `${course.name} — ${course.fee}`;
+          optgroup.appendChild(opt);
+        });
+        courseSelectEl.appendChild(optgroup);
+      });
+    }
+
+    // Pre-fill Course in Enquiry Form and Scroll Down
+    function selectCourseAndScroll(courseName) {
+      courseSelectEl.value = courseName;
+      document.getElementById('enquire').scrollIntoView({ behavior: 'smooth' });
+      showToast(`"${courseName}" selected in enquiry form!`);
+      setTimeout(() => {
+        document.getElementById('studentName').focus();
+      }, 600);
+    }
+
+    // Reset Enquiry Form
+    function resetEnquiryForm() {
+      document.getElementById('enquiryForm').reset();
+      document.getElementById('enquiryForm').classList.remove('hidden');
+      document.getElementById('formSuccess').classList.add('hidden');
+      document.getElementById('formError').classList.add('hidden');
+    }
+
+    // Search Bar Events
+    courseSearchEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderCourses();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      courseSearchEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCourses();
+    });
+
+    // Enquiry Form Submission
+    document.getElementById('enquiryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('studentName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const course = courseSelectEl.value;
+      const mode = document.getElementById('classMode').value;
+      const message = document.getElementById('message').value.trim();
+      const formError = document.getElementById('formError');
+
+      if (!name || !phone || !course) {
+        formError.classList.remove('hidden');
+        return;
+      }
+      formError.classList.add('hidden');
+
+      // Compose WhatsApp message
+      const waText = [
+        `Hello ${ACADEMY_CONFIG.academyName}!`,
+        `I would like to enquire about a course:`,
+        `• Student Name: ${name}`,
+        `• Phone/WhatsApp: ${phone}`,
+        `• Course: ${course}`,
+        `• Preferred Mode: ${mode}`,
+        message ? `• Message: ${message}` : ''
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('successSummary').textContent =
+        `Thank you, ${name}! Your enquiry for "${course}" (${mode}) is ready. Tap below to send it directly to us on WhatsApp.`;
+      document.getElementById('confirmWhatsappLink').href = buildWhatsAppUrl(waText);
+
+      document.getElementById('enquiryForm').classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+      });
+    });
+
+    // Dark / Light Mode Toggle (with localStorage persistence)
+    const themeToggle = document.getElementById('themeToggle');
+    if (localStorage.getItem('fikra-theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('fikra-theme', isDark ? 'dark' : 'light');
+    });
+
+    // Boot Application
+    initLogo();
+    initContactLinks();
+    renderCategoryTabs();
+    renderCourses();
+    renderTeam();
+    populateCourseDropdown();
+  </script>
+</body>
+</html>
